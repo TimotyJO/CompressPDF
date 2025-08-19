@@ -1,0 +1,42 @@
+=======================================================================
+Panduan Kompresi PDF dengan Ghostscript via Batch File
+=======================================================================
+
+Persiapan:
+-----------
+1. Pastikan Ghostscript versi terkini sudah diinstall di Windows.
+   (Download: https://www.ghostscript.com/download.html)
+
+2. Catat lokasi file executable Ghostscript, misal:
+   C:\Program Files\gs\gs10.05.1\bin\gswin64c.exe
+
+Cara Menggunakan Batch File Kompresi PDF:
+
+1. Buat file teks baru, ganti ekstensi menjadi compress_pdf.bat.
+
+2. Masukkan script berikut ke dalam file compress_pdf.bat, sesuaikan path jika perlu:
+
+@echo off
+REM Ganti path berikut ke lokasi Ghostscript di komputer Anda
+set gs="C:\Program Files\gs\gs10.05.1\bin\gswin64c.exe"
+
+REM Nama file input PDF (pastikan ada di folder yang sama dengan batch ini atau gunakan path lengkap)
+set input_pdf=input.pdf
+
+REM Nama file output PDF hasil kompresi
+set output_pdf=output_compressed.pdf
+
+%gs% -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 -dPDFSETTINGS=/ebook -dDetectDuplicateImages=true -dCompressFonts=true -dNOPAUSE -dQUIET -dBATCH -sOutputFile=%output_pdf% %input_pdf%
+
+echo Kompresi selesai. File output: %output_pdf%
+pause
+
+3. Simpan dan jalankan compress_pdf.bat dengan double click atau dari Command Prompt.
+
+Catatan Tambahan:
+- Ganti opsi `-dPDFSETTINGS` dengan `/printer` jika ingin kualitas lebih tinggi.
+- Gunakan `/screen` jika hasil ingin ukuran sangat kecil tapi kualitas rendah.
+- Sesuaikan nama file input/output sesuai kebutuhan.
+- Pastikan file PDF input valid dan tidak dalam kondisi terbuka.
+
+=======================================================================
